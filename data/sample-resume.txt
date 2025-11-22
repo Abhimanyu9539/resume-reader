@@ -1,0 +1,59 @@
+JOHN DOE
+Senior Full-Stack Developer
+Email: john.doe@email.com | Phone: (555) 123-4567 | LinkedIn: linkedin.com/in/johndoe
+
+PROFESSIONAL SUMMARY
+Highly skilled Full-Stack Developer with 7+ years of experience building scalable web applications using modern JavaScript frameworks and cloud technologies. Expert in React, Node.js, TypeScript, and AWS. Passionate about creating efficient, maintainable code and delivering exceptional user experiences.
+
+TECHNICAL SKILLS
+Languages: JavaScript, TypeScript, Python, Java
+Frontend: React, Vue.js, HTML5, CSS3, Tailwind CSS, Redux
+Backend: Node.js, Express, NestJS, GraphQL, REST APIs
+Databases: PostgreSQL, MongoDB, MySQL, Redis
+Cloud & DevOps: AWS (EC2, S3, Lambda, RDS), Docker, Kubernetes, CI/CD, Jenkins
+Tools: Git, GitHub, JIRA, Postman, Webpack, Vite
+
+WORK EXPERIENCE
+
+Senior Full-Stack Developer | Tech Innovations Inc.
+San Francisco, CA | January 2020 - Present
+- Led development of enterprise SaaS platform serving 10,000+ users, built with React, TypeScript, and Node.js
+- Architected microservices infrastructure on AWS using Docker and Kubernetes, reducing deployment time by 60%
+- Implemented GraphQL API layer improving data fetching efficiency by 40%
+- Mentored team of 5 junior developers on best practices and code review standards
+- Achieved 95% code coverage through comprehensive unit and integration testing with Jest and Cypress
+
+Full-Stack Developer | Digital Solutions LLC
+Austin, TX | June 2017 - December 2019
+- Developed and maintained 15+ client web applications using React, Node.js, and MongoDB
+- Built RESTful APIs handling 1M+ requests per day with 99.9% uptime
+- Optimized database queries reducing load time by 50%
+- Collaborated with UX designers to implement responsive, accessible interfaces
+- Integrated third-party payment systems (Stripe, PayPal) and authentication (OAuth, JWT)
+
+Junior Software Developer | StartupXYZ
+Remote | January 2016 - May 2017
+- Contributed to development of e-commerce platform using Vue.js and Express
+- Implemented user authentication and authorization systems
+- Participated in agile development process with daily standups and sprint planning
+- Fixed bugs and improved application performance
+
+EDUCATION
+
+Bachelor of Science in Computer Science
+University of California, Berkeley | 2011 - 2015
+GPA: 3.7/4.0
+
+CERTIFICATIONS
+- AWS Certified Solutions Architect - Associate
+- MongoDB Certified Developer
+
+PROJECTS
+E-Commerce Platform (Personal Project)
+- Built full-stack e-commerce application with React, Node.js, and Stripe integration
+- Implemented shopping cart, product catalog, and order management features
+- Deployed on AWS with automated CI/CD pipeline
+
+Open Source Contributions
+- Active contributor to React and Node.js ecosystem packages
+- 500+ GitHub stars across personal repositories

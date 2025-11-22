@@ -1,0 +1,65 @@
+Senior Full-Stack Engineer
+Company: InnovateTech Solutions
+Location: San Francisco, CA (Hybrid)
+Type: Full-Time
+
+ABOUT US
+InnovateTech Solutions is a fast-growing technology company building next-generation AI-powered enterprise solutions. We're looking for a talented Senior Full-Stack Engineer to join our engineering team and help build the future of work.
+
+JOB DESCRIPTION
+We're seeking an experienced Full-Stack Engineer with deep expertise in React, TypeScript, and Node.js to architect and develop our core platform. You'll work on challenging problems at scale, collaborate with cross-functional teams, and have significant impact on product direction.
+
+REQUIRED QUALIFICATIONS
+- 5+ years of professional software development experience
+- Expert-level proficiency in React and TypeScript
+- Strong backend development skills with Node.js and Express
+- Experience with modern state management (Redux, Zustand, or similar)
+- Proficiency in SQL and NoSQL databases (PostgreSQL, MongoDB)
+- Experience with RESTful API design and GraphQL
+- Strong understanding of web security best practices
+- Experience with Git version control and collaborative development
+- Excellent problem-solving and communication skills
+
+PREFERRED QUALIFICATIONS
+- Experience with AWS cloud services (EC2, S3, Lambda, RDS)
+- Knowledge of containerization technologies (Docker, Kubernetes)
+- Experience with CI/CD pipelines and DevOps practices
+- Familiarity with testing frameworks (Jest, Cypress, React Testing Library)
+- Experience with microservices architecture
+- Understanding of AI/ML integration in web applications
+- Open source contributions
+- Bachelor's degree in Computer Science or related field
+
+RESPONSIBILITIES
+- Design and develop scalable, high-performance web applications
+- Build and maintain RESTful APIs and GraphQL endpoints
+- Collaborate with product managers and designers on feature development
+- Write clean, maintainable, well-tested code
+- Conduct code reviews and mentor junior developers
+- Optimize application performance and database queries
+- Participate in architecture and technical design decisions
+- Contribute to technical documentation and best practices
+- Stay current with emerging technologies and industry trends
+
+TECHNICAL STACK
+Frontend: React 18, TypeScript, Tailwind CSS, Vite
+Backend: Node.js, Express, NestJS, GraphQL
+Databases: PostgreSQL, Redis
+Cloud: AWS (EC2, S3, Lambda, RDS)
+DevOps: Docker, Kubernetes, GitHub Actions
+Testing: Jest, Cypress, Playwright
+
+BENEFITS
+- Competitive salary ($140,000 - $180,000)
+- Equity package
+- Health, dental, and vision insurance
+- 401(k) with company match
+- Flexible PTO policy
+- Remote work options
+- Professional development budget
+- Latest hardware and tools
+
+HOW TO APPLY
+Please submit your resume and a brief cover letter explaining why you're interested in this role. Include links to your GitHub profile or portfolio if available.
+
+InnovateTech Solutions is an equal opportunity employer. We celebrate diversity and are committed to creating an inclusive environment for all employees.
