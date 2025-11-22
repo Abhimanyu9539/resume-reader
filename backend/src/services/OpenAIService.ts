@@ -9,7 +9,7 @@ export class OpenAIService {
   constructor(apiKey: string) {
     this.chatModel = new ChatOpenAI({
       modelName: 'gpt-5-nano',
-      temperature: 0.3,
+      temperature: 1,
       openAIApiKey: apiKey,
     });
 

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { MessageSquare, Trash2, Clock, Minimize2, Maximize2, History } from 'lucide-react';
-import { Session, getSessions, deleteSession, getSession } from '../services/api';
+import { Session, getSessions, deleteSession } from '../services/api';
 
 interface SessionListProps {
   currentSessionId: string | null;
@@ -118,11 +118,10 @@ export const SessionList: React.FC<SessionListProps> = ({
             <button
               key={session.id}
               onClick={() => handleSessionClick(session.id)}
-              className={`w-10 h-10 rounded-lg flex items-center justify-center transition-all ${
-                currentSessionId === session.id
+              className={`w-10 h-10 rounded-lg flex items-center justify-center transition-all ${currentSessionId === session.id
                   ? 'bg-primary-500 text-white'
                   : 'bg-gray-100 dark:bg-dark-border text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700'
-              }`}
+                }`}
               title={session.title}
             >
               <History className="w-4 h-4" />
@@ -175,11 +174,10 @@ export const SessionList: React.FC<SessionListProps> = ({
               <div
                 key={session.id}
                 onClick={() => handleSessionClick(session.id)}
-                className={`group relative p-3 mb-2 rounded-xl cursor-pointer transition-all ${
-                  currentSessionId === session.id
+                className={`group relative p-3 mb-2 rounded-xl cursor-pointer transition-all ${currentSessionId === session.id
                     ? 'bg-primary-50 dark:bg-primary-900/20 border border-primary-200 dark:border-primary-800'
                     : 'hover:bg-gray-50 dark:hover:bg-dark-border border border-transparent'
-                }`}
+                  }`}
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex-1 min-w-0">

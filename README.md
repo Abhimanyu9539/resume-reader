@@ -75,9 +75,96 @@ jobtalk-ai-resume-screening/
 └── README.md
 ```
 
-## Setup Instructions
+## 🐳 Docker Setup (Recommended)
+
+The easiest way to run this application is using Docker. This method requires no Node.js installation and handles all dependencies automatically.
 
 ### Prerequisites
+
+- [Docker](https://docs.docker.com/get-docker/) 20.10+
+- [Docker Compose](https://docs.docker.com/compose/install/) 2.0+
+- OpenAI API key ([Get one here](https://platform.openai.com/api-keys))
+
+### Quick Start with Docker
+
+1. **Clone the repository**
+
+```bash
+cd e:\LLMOps\resume-reader
+```
+
+2. **Create environment file**
+
+```bash
+copy .env.example .env
+```
+
+Edit `.env` and add your OpenAI API key:
+
+```env
+OPENAI_API_KEY=sk-your-openai-key-here
+```
+
+3. **Start the application**
+
+```bash
+docker-compose up -d
+```
+
+That's it! The application will be available at:
+- **Frontend**: http://localhost:3000
+- **Backend API**: http://localhost:3001
+
+### Docker Commands
+
+```bash
+# Start services in detached mode
+docker-compose up -d
+
+# View logs
+docker-compose logs -f
+
+# View logs for specific service
+docker-compose logs -f backend
+docker-compose logs -f frontend
+
+# Stop services
+docker-compose down
+
+# Stop and remove volumes (clears uploaded files and database)
+docker-compose down -v
+
+# Rebuild after code changes
+docker-compose up -d --build
+
+# Access backend container shell
+docker-compose exec backend sh
+
+# Access frontend container shell
+docker-compose exec frontend sh
+```
+
+### Data Persistence
+
+Docker volumes are used to persist data across container restarts:
+- **uploads**: Stores uploaded resume and job description files
+- **database**: Stores SQLite session database
+
+To backup your data:
+```bash
+docker-compose down
+docker run --rm -v resume-reader_database:/data -v ${PWD}:/backup alpine tar czf /backup/database-backup.tar.gz -C /data .
+docker run --rm -v resume-reader_uploads:/data -v ${PWD}:/backup alpine tar czf /backup/uploads-backup.tar.gz -C /data .
+```
+
+---
+
+## Setup Instructions
+
+If you prefer to run without Docker, follow these instructions:
+
+### Prerequisites
+
 
 - Node.js 18+ and npm
 - OpenAI API key ([Get one here](https://platform.openai.com/api-keys))
@@ -305,6 +392,10 @@ const relevantDocs = await this.vectorStoreService.querySimilar(
 
 ## Troubleshooting
 
+### Docker Issues
+
+See the [Docker Troubleshooting](#docker-troubleshooting) section above for Docker-specific issues.
+
 ### TypeScript Errors on First Install
 
 If you see TypeScript errors, install dependencies first:
@@ -324,7 +415,7 @@ Using in-memory vector store
 
 ### CORS Errors
 
-Ensure the backend is running on port 3001 and frontend on port 3000. The Vite proxy handles CORS automatically.
+Ensure the backend is running on port 3001 and frontend on port 3000. The Vite proxy (or nginx in Docker) handles CORS automatically.
 
 ### File Upload Fails
 
@@ -347,8 +438,93 @@ Ensure the backend is running on port 3001 and frontend on port 3000. The Vite p
 - Implement rate limiting for production
 - Add authentication for multi-user scenarios
 
+## Docker Deployment
+
+### Production Deployment
+
+For production deployment with Docker:
+
+1. **Set production environment variables**
+
+```env
+NODE_ENV=production
+OPENAI_API_KEY=your-production-key
+PINECONE_API_KEY=your-pinecone-key  # Recommended for production
+PINECONE_ENVIRONMENT=your-environment
+PINECONE_INDEX_NAME=jobtalk-resume-index
+```
+
+2. **Build and deploy**
+
+```bash
+# Build production images
+docker-compose build
+
+# Start in production mode
+docker-compose up -d
+
+# Monitor logs
+docker-compose logs -f
+```
+
+3. **Health Checks**
+
+Both services include health checks:
+- Backend: `http://localhost:3001/health`
+- Frontend: `http://localhost:3000`
+
+Check service health:
+```bash
+docker-compose ps
+```
+
+### Scaling Considerations
+
+To scale the application:
+
+```bash
+# Scale backend to 3 instances
+docker-compose up -d --scale backend=3
+
+# Use a load balancer (nginx/traefik) in front of backend instances
+```
+
+### Docker Troubleshooting
+
+**Build fails:**
+```bash
+# Clear Docker cache and rebuild
+docker-compose build --no-cache
+```
+
+**Container won't start:**
+```bash
+# Check logs
+docker-compose logs backend
+docker-compose logs frontend
+
+# Verify environment variables
+docker-compose config
+```
+
+**Port conflicts:**
+```bash
+# Change ports in docker-compose.yml
+ports:
+  - "8000:80"  # Frontend on port 8000
+  - "8001:3001"  # Backend on port 8001
+```
+
+**Volume issues:**
+```bash
+# Remove all volumes and start fresh
+docker-compose down -v
+docker-compose up -d
+```
+
 ## Future Enhancements
 
+- [x] Docker containerization for easy deployment
 - [ ] Multi-resume batch processing
 - [ ] Export analysis reports to PDF
 - [ ] Advanced filtering (by skills, experience level)
@@ -356,6 +532,7 @@ Ensure the backend is running on port 3001 and frontend on port 3000. The Vite p
 - [ ] Integration with ATS systems
 - [ ] Custom scoring weights
 - [ ] Multi-language support
+- [ ] Kubernetes deployment manifests
 
 ## License
 
